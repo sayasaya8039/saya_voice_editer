@@ -1,0 +1,6 @@
+name = "saya-voice-markdown-editor"
+main = "src/index.ts"
+compatibility_date = "2024-04-01"
+
+[observability]
+enabled = true
