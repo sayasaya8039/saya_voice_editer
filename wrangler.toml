@@ -2,5 +2,8 @@ name = "saya-voice-markdown-editor"
 main = "src/index.ts"
 compatibility_date = "2024-04-01"
 
+# Z_AI_API_KEY is a secret binding, not a [vars] entry.
+# Local: copy .dev.vars.example to .dev.vars. Production: wrangler secret put Z_AI_API_KEY
+
 [observability]
 enabled = true
