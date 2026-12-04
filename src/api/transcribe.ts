@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
+import type { AppEnv } from '../env'
 
-export function setupTranscribeApi(app: Hono) {
+export function setupTranscribeApi(app: Hono<AppEnv>) {
     app.post('/api/transcribe', async (c) => {
         const authHeader = c.req.header('Authorization')
         if (!authHeader) {

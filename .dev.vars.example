@@ -1,0 +1,4 @@
+# Local Worker secrets for `wrangler dev`.
+# Copy this file to .dev.vars and fill in the value. Never commit .dev.vars.
+# Production: wrangler secret put Z_AI_API_KEY
+Z_AI_API_KEY=
