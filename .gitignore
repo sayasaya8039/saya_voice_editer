@@ -15,9 +15,16 @@ lambda.zip
 # deps
 node_modules/
 
-# env
+# env / local secrets
+# Real values stay out of git. Examples are allowed.
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+!.dev.vars.*.example
 .env
-.env.production
+.env.*
+!.env.example
+!.env.*.example
 
 # logs
 logs/

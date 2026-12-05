@@ -1,13 +1,17 @@
 import { Hono } from 'hono'
 import { streamText } from 'hono/streaming'
 import OpenAI from 'openai'
+import type { AppEnv } from '../env'
 
-export function setupChatApi(app: Hono) {
+export function setupChatApi(app: Hono<AppEnv>) {
     app.post('/api/chat', async (c) => {
         try {
             const { messages } = await c.req.json()
-            // Try to get API key from Cloudflare env or process.env
-            const apiKey = (c.env as any)?.Z_AI_API_KEY || process.env.Z_AI_API_KEY
+            // Worker binding: `.dev.vars` locally, `wrangler secret put Z_AI_API_KEY` in production.
+            // process.env is only a fallback when this file is executed under Node.
+            const apiKey =
+                c.env.Z_AI_API_KEY ||
+                (typeof process !== 'undefined' ? process.env.Z_AI_API_KEY : undefined)
 
             if (!apiKey) {
                 return c.json({ error: 'Missing API Key' }, 500)
